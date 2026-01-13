@@ -26,6 +26,7 @@ export async function proxy(request: NextRequest) {
 
       if (setCookie) {
         const cookieArray = Array.isArray(setCookie) ? setCookie : [setCookie];
+
         for (const cookieStr of cookieArray) {
           const parsed = parse(cookieStr);
           const options = {
@@ -33,11 +34,14 @@ export async function proxy(request: NextRequest) {
             path: parsed.Path,
             maxAge: Number(parsed['Max-Age']),
           };
+
           if (parsed.accessToken)
             cookieStore.set('accessToken', parsed.accessToken, options);
+
           if (parsed.refreshToken)
             cookieStore.set('refreshToken', parsed.refreshToken, options);
         }
+
         if (isPublicRoute) {
           return NextResponse.redirect(new URL('/', request.url), {
             headers: {
@@ -45,6 +49,7 @@ export async function proxy(request: NextRequest) {
             },
           });
         }
+
         if (isPrivateRoute) {
           return NextResponse.next({
             headers: {
@@ -52,6 +57,12 @@ export async function proxy(request: NextRequest) {
             },
           });
         }
+
+        return NextResponse.next({
+          headers: {
+            Cookie: cookieStore.toString(),
+          },
+        });
       }
     }
 
@@ -71,6 +82,8 @@ export async function proxy(request: NextRequest) {
   if (isPrivateRoute) {
     return NextResponse.next();
   }
+
+  return NextResponse.next();
 }
 
 export const config = {

@@ -3,7 +3,7 @@
 
 import css from './NoteForm.module.css';
 import { useRouter } from 'next/navigation';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 import { createNote } from '@/lib/api/clientApi';
 import { useNoteDraftStore } from '@/lib/store/noteStore';
@@ -12,12 +12,14 @@ import type { NoteFormValues, NoteTag } from '../../types/note';
 const NoteForm = () => {
   const router = useRouter();
   const { draft, setDraft, clearDraft } = useNoteDraftStore();
+  const queryClient = useQueryClient();
 
   const createNoteMutation = useMutation({
     mutationFn: createNote,
     onSuccess: () => {
       clearDraft();
-      router.push('/notes/filter/all');
+      queryClient.invalidateQueries({ queryKey: ['notes'] });
+      router.back();
     },
     onError: () => {
       toast.error('Failed to create the note. Please try again.');

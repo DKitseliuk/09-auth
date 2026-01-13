@@ -1,6 +1,7 @@
 // @/lib/apiServer.ts
 
 import { cookies } from 'next/headers';
+import { AxiosResponse } from 'axios';
 import { FetchNotesResponse, Note } from '@/types/note';
 import { nextServer } from './api';
 import { User } from '@/types/user';
@@ -35,9 +36,9 @@ const fetchNoteById = async (id: string): Promise<Note> => {
   return data;
 };
 
-const checkSession = async () => {
+const checkSession = async (): Promise<AxiosResponse<{ success: boolean }>> => {
   const cookieStore = await cookies();
-  const res = await nextServer.get('/auth/session', {
+  const res = await nextServer.get<{ success: boolean }>('/auth/session', {
     headers: {
       Cookie: cookieStore.toString(),
     },

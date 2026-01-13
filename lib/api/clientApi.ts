@@ -65,7 +65,7 @@ const getMe = async (): Promise<User> => {
 };
 
 const updateMe = async (username: string): Promise<User> => {
-  const { data } = await nextServer.patch('/users/me', { username });
+  const { data } = await nextServer.patch<User>('/users/me', { username });
   return data;
 };
 
