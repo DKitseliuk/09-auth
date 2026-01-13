@@ -38,7 +38,7 @@ const NoteForm = () => {
   }
 
   function handleClickCancelBtn() {
-    router.push('/notes/filter/all');
+    router.back();
   }
 
   function handleSubmit(formData: FormData): void {
@@ -46,19 +46,22 @@ const NoteForm = () => {
     const content = (formData.get('content') as string) ?? '';
     const tag: NoteTag = formData.get('tag') as NoteTag;
 
-    if ((title.length > 50 || title.length < 3) && content.length > 500) {
+    const isTitleInvalid = title.length > 50 || title.length < 3;
+    const isContentInvalid = content.length > 500;
+
+    if (isTitleInvalid && isContentInvalid) {
       toast.error(
         'Title must be between 3 and 50 characters and content can contain up to 500 characters!'
       );
       return;
     }
 
-    if ((title.length > 50 || title.length < 3) && content.length < 500) {
+    if (isTitleInvalid) {
       toast.error('Title must be between 3 and 50 characters!');
       return;
     }
 
-    if (content.length > 500) {
+    if (isContentInvalid) {
       toast.error('Content can contain up to 500 characters!');
       return;
     }
