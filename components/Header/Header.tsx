@@ -1,6 +1,7 @@
 // app/components/Header/Header.tsx
 
 import AuthNavigation from '../AuthNavigation/AuthNavigation';
+import ThemeNavigation from '../ThemeNavigation/ThemeNavigation';
 import css from './Header.module.css';
 import Link from 'next/link';
 
@@ -18,6 +19,7 @@ const Header = () => {
             </Link>
           </li>
           <AuthNavigation />
+          <ThemeNavigation />
         </ul>
       </nav>
     </header>

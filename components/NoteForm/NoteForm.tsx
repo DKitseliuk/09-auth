@@ -20,6 +20,7 @@ const NoteForm = () => {
       clearDraft();
       queryClient.invalidateQueries({ queryKey: ['notes'] });
       router.back();
+      router.refresh();
     },
     onError: () => {
       toast.error('Failed to create the note. Please try again.');

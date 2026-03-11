@@ -2,11 +2,11 @@
 
 .footer {
   padding: 20px;
-  background-color: #f0f0f0;
+  background-color: var(--color-bg);
   text-align: center;
   font-size: 14px;
-  color: #555;
-  border-top: 1px solid #ddd;
+  color: var(--color-text);
+  border-top: 2px solid var(--color-border);
 }
 
 .wrap {
@@ -16,7 +16,7 @@
 }
 
 .footer a {
-  color: #226ec5;
+  color: var(--color-text-link);
   font-weight: 600;
   text-decoration: none;
 }

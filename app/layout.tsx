@@ -6,6 +6,7 @@ import TanStackProvider from '@/components/TanStackProvider/TanStackProvider';
 import AuthProvider from '@/components/AuthProvider/AuthProvider';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
+import ThemeProvider from '@/components/ThemeProvider/ThemeProvider';
 
 const roboto = Roboto({
   display: 'swap',
@@ -48,10 +49,12 @@ export default function RootLayout({
       <body className={`${roboto.variable}`}>
         <TanStackProvider>
           <AuthProvider>
-            <Header />
-            {children}
-            {modal}
-            <Footer />
+            <ThemeProvider>
+              <Header />
+              {children}
+              {modal}
+              <Footer />
+            </ThemeProvider>
           </AuthProvider>
         </TanStackProvider>
       </body>

@@ -3,19 +3,20 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background-color: #333;
-  color: white;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-border);
 }
 
 .headerLink {
   text-decoration: none;
-  color: white;
+  color: var(--color-text);
   font-size: 1.5rem;
   font-weight: 700;
 }
 
 .headerLink:hover {
-  color: #ddd;
+  color: var(--color-text-secondary);
 }
 
 .navigation {
@@ -33,10 +34,10 @@
 
 .navigationLink {
   text-decoration: none;
-  color: white;
+  color: var(--color-text);
   font-size: 1rem;
 }
 
 .navigationLink:hover {
-  color: #ddd;
+  color: var(--color-text-secondary);
 }

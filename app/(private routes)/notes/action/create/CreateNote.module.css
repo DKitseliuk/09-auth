@@ -1,5 +1,6 @@
 .main {
   flex: 1;
+  background-color: var(--color-bg-main);
 }
 
 .container {
@@ -12,7 +13,7 @@
 .title {
   font-size: 36px;
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--color-text);
   margin-bottom: 60px;
   text-align: center;
 }

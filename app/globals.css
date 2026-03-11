@@ -1,8 +1,103 @@
+:root {
+  /* bg */
+  --color-bg: #edeff2;
+  --color-bg-main: #f8fafc;
+  --color-border: #e5e7eb;
+
+  /* text */
+  --color-text: #1f2937;
+  --color-text-secondary: #6b7280;
+  --color-text-link: #3b82f6;
+  --color-text-btn: #ffffff;
+  --color-text-cancel-bth: #374151;
+  --color-text-error: #ef4444;
+
+  /* cards */
+  --color-bg-card: #ffffff;
+  --color-border-card: #e5e7eb;
+  --box-shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  /* tag */
+  --color-bg-tag: #ede9fe;
+  --color-text-tag: #6d28d9;
+
+  /* buttons */
+  --color-bg-btn: #3b82f6;
+  --color-bg-btn-hover: #2563eb;
+  --color-bg-btn-delete: #ef4444;
+  --color-bg-cancel-bth: #f3f4f6;
+  --color-bg-cancel-bth-hover: #e5e7eb;
+}
+
+html[data-theme='light'] {
+  /* bg */
+  --color-bg: #edeff2;
+  --color-bg-main: #f8fafc;
+  --color-border: #e5e7eb;
+
+  /* text */
+  --color-text: #1f2937;
+  --color-text-secondary: #4b5563;
+  --color-text-link: #3b82f6;
+  --color-text-btn: #ffffff;
+  --color-text-error: #ef4444;
+
+  /* cards */
+  --color-bg-card: #ffffff;
+  --color-border-card: #e5e7eb;
+  --box-shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  /* tag */
+  --color-bg-tag: #ede9fe;
+  --color-text-tag: #6d28d9;
+
+  /* buttons */
+  --color-bg-btn: #3b82f6;
+  --color-bg-btn-hover: #2563eb;
+  --color-bg-btn-delete: #ef4444;
+
+  --color-bg-cancel-bth: #f3f4f6;
+  --color-text-cancel-bth: #374151;
+  --color-bg-cancel-bth-hover: #e5e7eb;
+}
+
+html[data-theme='dark'] {
+  /* bg */
+  --color-bg: #020617;
+  --color-bg-main: #0f172a;
+  --color-border: #334155;
+
+  /* text */
+  --color-text: #e5e7eb;
+  --color-text-secondary: #cbd5e1;
+  --color-text-link: #60a5fa;
+  --color-text-btn: #ffffff;
+  --color-text-error: #f87171;
+
+  /* cards */
+  --color-bg-card: #1e293b;
+  --color-border-card: #334155;
+  --box-shadow-card: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+  /* tag */
+  --color-bg-tag: #312e81;
+  --color-text-tag: #c7d2fe;
+
+  /* buttons */
+  --color-bg-btn: #60a5fa;
+  --color-bg-btn-hover: #3b82f6;
+  --color-bg-btn-delete: #f87171;
+
+  --color-bg-cancel-bth: #334155;
+  --color-text-cancel-bth: #e5e7eb;
+  --color-bg-cancel-bth-hover: #475569;
+}
+
 body {
   font-family: var(--font-roboto), sans-serif;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   margin: 0;
-  background-color: #f8f9fa;
+  background-color: var(--color-bg);
 }

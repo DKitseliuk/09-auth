@@ -1,14 +1,15 @@
 .main {
   flex: 1;
+  background-color: var(--color-bg-main);
 }
 
 .container {
   max-width: 800px;
   margin: 32px auto;
   padding: 24px;
-  background-color: #ffffff;
+  background-color: var(--color-bg-card);
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--box-shadow-card);
 }
 
 .item {
@@ -21,26 +22,26 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--color-border);
   padding-bottom: 8px;
 }
 
 .header h2 {
   margin: 0;
   font-size: 28px;
-  color: #333;
+  color: var(--color-text);
 }
 
 .content {
   font-size: 18px;
   line-height: 26px;
-  color: #444;
+  color: var(--color-text-secondary);
   white-space: pre-wrap;
 }
 
 .date {
   font-size: 14px;
-  color: #888;
+  color: var(--color-text-secondary);
   text-align: right;
 }
 
@@ -48,9 +49,9 @@
   display: inline-block;
   padding: 4px 8px;
   font-size: 12px;
-  color: #0d6efd;
-  background-color: #e7f1ff;
-  border: 1px solid #b6d4fe;
+  color: var(--color-text-tag);
+  background-color: var(--color-bg-tag);
+  border: 1px solid var(--color-text-secondary);
   border-radius: 12px;
   max-width: 100px;
   white-space: nowrap;
@@ -62,11 +63,16 @@
   align-self: flex-start;
   padding: 6px 12px;
   font-size: 14px;
-  color: #000000;
+  color: var(--color-bg-btn);
   border: none;
   border-radius: 4px;
   cursor: pointer;
   text-decoration: underline;
   display: inline-block;
   background-color: transparent;
+  transition: color 0.2s ease;
+}
+
+.backBtn:hover {
+  color: var(--color-bg-btn-hover);
 }
